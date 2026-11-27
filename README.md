@@ -129,44 +129,45 @@ Grand MAPA supports 8 major Indian and regional languages:
 
 ```mermaid
 flowchart TD
-    subgraph Client ["Client Browser / Mobile PWA (React 19 SPA)"]
-        UI["Accessible Senior-Friendly UI<br/>(High contrast, 44px+ touch targets)"]
-        Router["React Router v7 (12 Pages)"]
-        SyncEngine["Synchronized Media Engine<br/>(&lt;video&gt; + &lt;audio&gt; drift &lt; 300ms)"]
-        ApiClient["REST Client (apiData.js)"]
-        OfflineFallback["Local Static Fallback Dataset<br/>(Client-side resilience)"]
+    subgraph Client["Client Tier - React 19 SPA"]
+        UI["Accessible Senior-Friendly UI (High contrast, 44px+ touch targets)"]
+        Router["React Router v7 (12 Application Pages)"]
+        SyncEngine["Synchronized Media Engine (Drift sync under 300ms)"]
+        ApiClient["REST API Client (apiData.js)"]
+        OfflineFallback["Embedded Static Dataset (Client-side fallback)"]
     end
 
-    subgraph CDN ["External Media Storage (Cloudflare R2)"]
-        R2Videos["42 Essential Media Assets<br/>(16 Tutorial MP4s + 5 Intro MP4s)"]
-        R2Audios["Native Voiceover MP3s<br/>(16 Tutorial MP3s + 5 Intro MP3s)"]
+    subgraph CDN["Cloud Media Storage - Cloudflare R2"]
+        R2Videos["Demonstration Videos (16 Lessons + 5 Intros)"]
+        R2Audios["Spoken Voiceovers (16 Lessons + 5 Intros)"]
     end
 
-    subgraph BackendAPI ["Application Server (Node.js & Express 5)"]
-        ExpressApp["Express API (:5000)"]
-        RateLimiter["In-Memory Rate Limiter<br/>(120 req/min per IP)"]
-        SecHeaders["Security Headers Middleware<br/>(nosniff, SAMEORIGIN, strict CORS)"]
-        HealthRoutes["Health & Readiness Probes<br/>(/api/health, /api/health/ready)"]
-        DataRoutes["REST Resource Endpoints<br/>(/api/tutorials, /api/lessons, /api/languages)"]
+    subgraph Server["Application Server - Express 5"]
+        ExpressApp["Express API Server (Port 5000)"]
+        RateLimiter["In-Memory Rate Limiter (120 req/min per IP)"]
+        SecHeaders["Security Headers Middleware (nosniff, SAMEORIGIN, CORS)"]
+        HealthRoutes["Health Probes (/api/health, /api/health/ready)"]
+        DataRoutes["REST Resource Routes (/api/tutorials, /api/lessons, /api/languages)"]
     end
 
-    subgraph Database ["Data Store (MongoDB / Atlas)"]
-        Mongo["Collections: tutorials, lessons,<br/>languages, videos, audiofiles"]
+    subgraph Database["Database Tier - MongoDB Atlas"]
+        Mongo["MongoDB Collections (tutorials, lessons, languages, media)"]
     end
 
     UI --> Router
     Router --> SyncEngine
     Router --> ApiClient
 
-    ApiClient -- "1. Fetch Tutorials & Lessons" --> ExpressApp
-    ExpressApp --> RateLimiter --> SecHeaders
+    ApiClient -->|"1. Request Tutorials and Lessons"| ExpressApp
+    ExpressApp --> RateLimiter
+    RateLimiter --> SecHeaders
     SecHeaders --> HealthRoutes
     SecHeaders --> DataRoutes
     DataRoutes --> Mongo
 
-    ApiClient -. "2. Offline Fallback (Network failure)" .-> OfflineFallback
-    SyncEngine -- "3. Stream Silent Demonstration" --> R2Videos
-    SyncEngine -- "4. Stream Localized Voiceover" --> R2Audios
+    ApiClient -.->|"2. Fallback on Network Error"| OfflineFallback
+    SyncEngine -->|"3. Stream Silent Demonstration"| R2Videos
+    SyncEngine -->|"4. Stream Localized Voiceover"| R2Audios
 ```
 
 ---
@@ -177,56 +178,53 @@ The backend utilizes MongoDB via Mongoose schemas to store tutorial categories, 
 
 ```mermaid
 erDiagram
-    Tutorial ||--o{ Lesson : contains
-    Lesson ||--o| Video : has
-    Lesson ||--o{ AudioFile : has
-    Language ||--o{ AudioFile : translated_into
-    
-    Tutorial {
-        string _id PK
-        string id UK "e.g. whatsapp, phone"
+    TUTORIAL ||--o{ LESSON : contains
+    LESSON ||--o| VIDEO : has
+    LESSON ||--o{ AUDIO_FILE : has
+    LANGUAGE ||--o{ AUDIO_FILE : translates
+
+    TUTORIAL {
+        string id PK
         string title
         string description
         string icon
         string color
         string bgColor
-        number order
+        int order
     }
-    
-    Lesson {
-        string _id PK
-        string id UK "e.g. share-moments"
+
+    LESSON {
+        string id PK
+        string tutorialId FK
         string title
         string description
-        string tutorialId FK
-        string videoId "e.g. whatsapp_lesson_1"
-        number duration
-        number order
+        string videoId
+        int duration
+        int order
     }
-    
-    Language {
-        string _id PK
-        string code UK "e.g. hi, en, mr"
+
+    LANGUAGE {
+        string code PK
         string name
         string nativeName
         string flag
         boolean isAvailable
     }
-    
-    Video {
-        string _id PK
+
+    VIDEO {
+        string id PK
         string lessonId FK
         string videoURL
-        number duration
+        int duration
         string format
     }
-    
-    AudioFile {
-        string _id PK
+
+    AUDIO_FILE {
+        string id PK
         string lessonId FK
         string languageId FK
         string audioURL
-        number duration
+        int duration
     }
 ```
 
