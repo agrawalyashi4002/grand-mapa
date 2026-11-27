@@ -1,0 +1,98 @@
+/* Grand MAPA — Global Reset & Base Styles */
+/* This replaces the default Vite index.css entirely */
+
+/* All base variables and typography are defined in styles/theme.css which is imported by App.jsx */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  overflow-x: hidden;
+  max-width: 100vw;
+}
+
+body {
+  font-family: 'Outfit', 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: #f7eaff;
+  color: #0e1e38;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100vh;
+}
+
+#root {
+  width: 100%;
+  max-width: 100%;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: 'Outfit', 'Inter', system-ui, sans-serif;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+/* Accessibility: High-contrast visible focus indicators for keyboard navigation */
+:focus-visible {
+  outline: 3px solid #7b2cbf;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid #7b2cbf;
+  outline-offset: 2px;
+}
+
+img {
+  max-width: 100%;
+}
+
+/* Utility: Spinner shared across all pages */
+.spinner {
+  width: 48px;
+  height: 48px;
+  border: 5px solid #f3e8ff;
+  border-top-color: #7b2cbf;
+  border-radius: 50%;
+  animation: spin 1s infinite linear;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Shared fade-in animation */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+  animation: fadeIn 0.45s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+/* Shared shadow utility classes */
+.shadow-soft   { box-shadow: 0 10px 30px rgba(74, 30, 95, 0.05); }
+.shadow-medium { box-shadow: 0 15px 35px rgba(74, 30, 95, 0.09); }
+
+/* Shared text-center utility */
+.text-center { text-align: center; }

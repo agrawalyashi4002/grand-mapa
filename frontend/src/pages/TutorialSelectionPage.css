@@ -1,0 +1,422 @@
+.tutorial-selection-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 3rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.selection-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.current-lang-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: #f3e8ff;
+  border: 1px solid #d8b4fe;
+  color: #5a189a;
+  padding: 0.4rem 1.2rem;
+  border-radius: 50px;
+  font-size: 0.95rem;
+}
+
+.change-lang-btn {
+  color: #7b2cbf;
+  font-weight: 800;
+  margin-left: 0.5rem;
+  text-decoration: underline;
+}
+
+.page-title {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: #1a103c;
+}
+
+.page-subtitle {
+  font-size: 1.2rem;
+  color: #666680;
+}
+
+/* Dedicated Introduction Feature Banner — Before We Start */
+.before-we-start-hero-banner {
+  background: linear-gradient(135deg, #ffffff 0%, #fbf6ff 100%);
+  border: 2.5px solid #d8b4fe;
+  border-radius: 26px;
+  padding: 1.75rem 2rem;
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+  box-shadow: 0 10px 30px rgba(123, 44, 191, 0.1);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.before-we-start-hero-banner:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 36px rgba(123, 44, 191, 0.16);
+  border-color: #7b2cbf;
+}
+
+.before-banner-icon-col {
+  flex-shrink: 0;
+}
+
+.before-banner-icon-circle {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #7b2cbf 0%, #5a189a 100%);
+  color: #ffffff;
+  font-size: 2.6rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 20px rgba(123, 44, 191, 0.35);
+}
+
+.before-banner-info-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  flex-grow: 1;
+}
+
+.before-badge-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background-color: #f3e8ff;
+  color: #6b21a8;
+  font-weight: 800;
+  font-size: 0.85rem;
+  padding: 0.3rem 0.85rem;
+  border-radius: 50px;
+  width: fit-content;
+}
+
+.before-banner-title {
+  font-size: 1.9rem;
+  font-weight: 800;
+  color: #1a103c;
+  line-height: 1.2;
+}
+
+.before-banner-desc {
+  font-size: 1.05rem;
+  color: #555577;
+  line-height: 1.5;
+  max-width: 650px;
+}
+
+.before-banner-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #6a1b9a;
+  margin-top: 0.25rem;
+}
+
+.meta-divider {
+  color: #d8b4fe;
+}
+
+.before-banner-cta-col {
+  flex-shrink: 0;
+}
+
+.btn-before-we-start-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  background: linear-gradient(135deg, #7b2cbf 0%, #5a189a 100%);
+  color: #ffffff;
+  font-size: 1.15rem;
+  font-weight: 800;
+  padding: 1rem 1.8rem;
+  border-radius: 50px;
+  text-decoration: none;
+  box-shadow: 0 8px 24px rgba(123, 44, 191, 0.35);
+  transition: all 0.25s ease;
+  white-space: nowrap;
+}
+
+.btn-before-we-start-action:hover {
+  background: linear-gradient(135deg, #9d4edd 0%, #7b2cbf 100%);
+  transform: scale(1.04);
+  box-shadow: 0 12px 28px rgba(123, 44, 191, 0.45);
+}
+
+@media (max-width: 850px) {
+  .before-we-start-hero-banner {
+    flex-direction: column;
+    text-align: center;
+    padding: 1.75rem 1.25rem;
+  }
+  .before-banner-info-col {
+    align-items: center;
+  }
+  .before-banner-meta {
+    justify-content: center;
+  }
+  .btn-before-we-start-action {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* Tutorials Grid */
+.tutorials-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+}
+
+.tutorial-module-card {
+  background: #ffffff;
+  border: 2px solid #e9dff7;
+  border-radius: 24px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.tutorial-module-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 32px rgba(123, 44, 191, 0.12);
+}
+
+.card-top-icon {
+  height: 140px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.module-emoji {
+  font-size: 4.5rem;
+}
+
+.card-body {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  flex-grow: 1;
+}
+
+.module-title {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: #1a103c;
+}
+
+.module-desc {
+  font-size: 1.05rem;
+  color: #555566;
+  line-height: 1.5;
+}
+
+.module-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: auto;
+  padding-top: 0.5rem;
+}
+
+.lesson-count-badge {
+  background-color: #f0fdf4;
+  color: #166534;
+  font-weight: 700;
+  font-size: 0.85rem;
+  padding: 0.3rem 0.8rem;
+  border-radius: 50px;
+  border: 1px solid #bbf7d0;
+}
+
+.audio-supported-badge {
+  background-color: #fefce8;
+  color: #854d0e;
+  font-weight: 700;
+  font-size: 0.85rem;
+  padding: 0.3rem 0.8rem;
+  border-radius: 50px;
+  border: 1px solid #fef08a;
+}
+
+.card-footer {
+  padding: 1rem 1.5rem 1.5rem 1.5rem;
+  background-color: #faf7fd;
+  border-top: 1px solid #f0e6ff;
+}
+
+.btn-open-module {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  background: linear-gradient(135deg, #7b2cbf 0%, #5a189a 100%);
+  color: #ffffff;
+  font-size: 1.1rem;
+  font-weight: 700;
+  padding: 0.85rem 1.2rem;
+  border-radius: 14px;
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+
+.btn-open-module:hover {
+  opacity: 0.92;
+}
+
+.loading-spinner-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem;
+  gap: 1rem;
+}
+
+.spinner {
+  width: 48px;
+  height: 48px;
+  border: 5px solid #f3e8ff;
+  border-top-color: #7b2cbf;
+  border-radius: 50%;
+  animation: spin 1s infinite linear;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* ─── Responsive Media Queries ─────────────────────────────────────────────── */
+@media (max-width: 850px) {
+  .before-we-start-hero-banner {
+    flex-direction: column;
+    text-align: center;
+    gap: 1.25rem;
+    padding: 1.5rem;
+  }
+  .before-banner-info-col {
+    align-items: center;
+  }
+  .before-banner-action-col {
+    width: 100%;
+  }
+  .btn-watch-intro-hero {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 600px) {
+  .tutorial-selection-container {
+    padding: 1rem 0.75rem 2rem 0.75rem;
+    gap: 1.5rem;
+  }
+  .page-title {
+    font-size: 1.85rem;
+    text-align: center;
+  }
+  .page-subtitle {
+    font-size: 1.05rem;
+    text-align: center;
+  }
+  .tutorials-grid {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+  .before-banner-icon-circle {
+    width: 64px;
+    height: 64px;
+    font-size: 2.2rem;
+  }
+  .before-banner-title {
+    font-size: 1.45rem;
+  }
+  .before-banner-desc {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .tutorial-selection-container {
+    padding: 0.75rem 0.5rem 1.5rem 0.5rem;
+    gap: 1.25rem;
+  }
+  .page-title {
+    font-size: 1.5rem;
+  }
+  .current-lang-pill {
+    font-size: 0.85rem;
+    padding: 0.35rem 0.85rem;
+  }
+  .before-we-start-hero-banner {
+    padding: 1.25rem 0.75rem;
+    border-radius: 18px;
+    gap: 1rem;
+  }
+  .before-banner-title {
+    font-size: 1.3rem;
+  }
+  .btn-before-we-start-action {
+    white-space: normal;
+    padding: 0.75rem 1rem;
+    font-size: 0.95rem;
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+  }
+  .card-top-icon {
+    height: 110px;
+  }
+  .module-emoji {
+    font-size: 3.5rem;
+  }
+  .card-body {
+    padding: 1rem;
+  }
+  .module-title {
+    font-size: 1.35rem;
+  }
+  .card-footer {
+    padding: 0.75rem 1rem 1rem 1rem;
+  }
+  .btn-open-module {
+    padding: 0.75rem 1rem;
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 320px) {
+  .tutorial-selection-container {
+    padding: 0.5rem 0.25rem 1rem 0.25rem;
+  }
+  .before-we-start-hero-banner {
+    padding: 1rem 0.5rem;
+    border-radius: 14px;
+  }
+  .tutorial-module-card {
+    border-radius: 16px;
+  }
+  .card-body,
+  .card-footer {
+    padding: 0.75rem 0.5rem;
+  }
+}

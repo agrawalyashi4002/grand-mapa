@@ -1,0 +1,80 @@
+/* LoadingAnimation.css — Grand MAPA */
+
+.grandmapa-loading-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 1.5rem;
+  gap: 1.25rem;
+  text-align: center;
+}
+
+.loading-cube-frame {
+  width: 140px;
+  height: 140px;
+  border-radius: 24px;
+  background: linear-gradient(135deg, #ffffff 0%, #fbf5ff 100%);
+  border: 2.5px solid #e9dff7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 25px rgba(123, 44, 191, 0.12);
+  overflow: hidden;
+  padding: 8px;
+}
+
+.loading-cube-gif {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 16px;
+}
+
+.loading-text {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #5a189a;
+  max-width: 380px;
+  line-height: 1.45;
+}
+
+@media (max-width: 600px) {
+  .grandmapa-loading-box {
+    padding: 2rem 1rem;
+  }
+  .loading-cube-frame {
+    width: 110px;
+    height: 110px;
+  }
+  .loading-text {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .grandmapa-loading-box {
+    padding: 1.5rem 0.5rem;
+  }
+  .loading-cube-frame {
+    width: 96px;
+    height: 96px;
+    border-radius: 18px;
+  }
+  .loading-text {
+    font-size: 0.92rem;
+  }
+}
+
+@media (max-width: 320px) {
+  .grandmapa-loading-box {
+    padding: 1rem 0.25rem;
+  }
+  .loading-cube-frame {
+    width: 90px;
+    height: 90px;
+  }
+  .loading-text {
+    font-size: 0.88rem;
+  }
+}

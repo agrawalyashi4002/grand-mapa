@@ -1,0 +1,255 @@
+.tutorial-detail-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 3rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.detail-header-card {
+  background: linear-gradient(135deg, #ffffff 0%, #f7f4fd 100%);
+  border: 2px solid #e9dff7;
+  border-radius: 24px;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #7b2cbf;
+  font-weight: 700;
+  font-size: 1rem;
+  text-decoration: none;
+  width: fit-content;
+}
+
+.detail-title-group {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.detail-icon-circle {
+  width: 80px;
+  height: 80px;
+  border-radius: 20px;
+  background-color: #f0e6ff;
+  font-size: 3rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.detail-title {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: #1a103c;
+  margin-bottom: 0.25rem;
+}
+
+.detail-desc {
+  font-size: 1.15rem;
+  color: #555577;
+}
+
+.detail-lang-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  background-color: #ffffff;
+  border: 1px solid #d8b4fe;
+  padding: 0.75rem 1.25rem;
+  border-radius: 16px;
+  font-size: 1.05rem;
+  color: #4a4a68;
+}
+
+.btn-small-lang {
+  margin-left: auto;
+  color: #7b2cbf;
+  font-weight: 700;
+  background-color: #f3e8ff;
+  padding: 0.35rem 0.85rem;
+  border-radius: 8px;
+  text-decoration: none;
+}
+
+/* Lessons List */
+.lessons-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.lessons-heading {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: #1a103c;
+}
+
+.lessons-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.lesson-item-card {
+  background: #ffffff;
+  border: 2px solid #eee5fa;
+  border-radius: 20px;
+  padding: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.lesson-item-card:hover {
+  transform: translateX(4px);
+  border-color: #c8b6ff;
+}
+
+.lesson-number-circle {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background-color: #7b2cbf;
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 1.3rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.lesson-item-info {
+  flex-grow: 1;
+}
+
+.lesson-item-title {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #1a103c;
+  margin-bottom: 0.25rem;
+}
+
+.lesson-item-desc {
+  font-size: 1.05rem;
+  color: #555566;
+}
+
+.btn-start-lesson {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: linear-gradient(135deg, #7b2cbf 0%, #5a189a 100%);
+  color: #ffffff;
+  font-size: 1.1rem;
+  font-weight: 700;
+  padding: 0.85rem 1.5rem;
+  border-radius: 50px;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.detail-loading-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 5rem;
+  gap: 1rem;
+}
+
+@media (max-width: 650px) {
+  .tutorial-detail-container {
+    padding: 1rem 0.75rem 2rem 0.75rem;
+    gap: 1.5rem;
+  }
+  .detail-header-card {
+    padding: 1.25rem 1rem;
+    gap: 1rem;
+  }
+  .detail-title-group {
+    flex-direction: column;
+    text-align: center;
+    gap: 1rem;
+  }
+  .detail-icon-circle {
+    width: 64px;
+    height: 64px;
+    font-size: 2.2rem;
+  }
+  .detail-title {
+    font-size: 1.75rem;
+  }
+  .detail-desc {
+    font-size: 1.05rem;
+  }
+  .lesson-item-card {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1.25rem 1rem;
+    gap: 1rem;
+  }
+  .btn-start-lesson {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 360px) {
+  .tutorial-detail-container {
+    padding: 0.75rem 0.5rem 1.5rem 0.5rem;
+    gap: 1.25rem;
+  }
+  .detail-header-card {
+    padding: 1rem 0.75rem;
+    border-radius: 18px;
+  }
+  .detail-title {
+    font-size: 1.45rem;
+  }
+  .detail-desc {
+    font-size: 0.95rem;
+  }
+  .detail-lang-bar {
+    padding: 0.5rem 0.75rem;
+    font-size: 0.9rem;
+  }
+  .lessons-heading {
+    font-size: 1.45rem;
+  }
+  .lesson-item-card {
+    padding: 1rem 0.75rem;
+    border-radius: 16px;
+  }
+  .lesson-item-title {
+    font-size: 1.15rem;
+  }
+  .btn-start-lesson {
+    padding: 0.75rem 1rem;
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 320px) {
+  .tutorial-detail-container {
+    padding: 0.5rem 0.25rem 1rem 0.25rem;
+  }
+  .detail-header-card,
+  .lesson-item-card {
+    padding: 0.75rem 0.5rem;
+  }
+  .detail-title {
+    font-size: 1.3rem;
+  }
+}

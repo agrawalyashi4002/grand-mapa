@@ -1,0 +1,15 @@
+Copyright (c) 2026 Grand MAPA. All Rights Reserved.
+
+Grand MAPA — Making Digital Life Easier for Every Grandparent
+
+Proprietary Application Code and Brand Identity.
+Unauthorized copying, modification, distribution, or commercial exploitation 
+of the proprietary application designs, brand assets, logos, and custom tutorial 
+media is strictly prohibited without prior written permission from the Grand MAPA team.
+
+Third-Party Dependencies & Open-Source Attributions:
+- React (MIT License) - Copyright (c) Meta Platforms, Inc. and affiliates.
+- Vite (MIT License) - Copyright (c) 2019-present Evan You & Vite Contributors.
+- Express (MIT License) - Copyright (c) 2009-2014 TJ Holowaychuk, 2013-2014 Roman Shtylman, 2014-2015 Douglas Christopher Wilson.
+- Mongoose (MIT License) - Copyright (c) 2010 LearnBoost <dev@learnboost.com>.
+- Outfit & Inter Fonts (SIL Open Font License 1.1).

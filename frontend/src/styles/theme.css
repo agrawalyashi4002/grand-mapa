@@ -1,0 +1,150 @@
+/* theme.css */
+
+:root {
+  /* Soft pastel theme colors */
+  --color-bg-pink: #ffeef8;
+  --color-bg-lavender: #f7eaff;
+  --color-bg-blue: #ebf5ff;
+  
+  --color-card-bg: #ffffff;
+  --color-text-navy: #0e1e38;      /* Dark navy for headings */
+  --color-text-muted: #5e6b7e;     /* Medium gray for body/subtitle */
+  --color-border-soft: #f0e6f6;
+  
+  /* Accent pastel colors for cards */
+  --color-accent-lavender: #e8d7ff;
+  --color-accent-blue: #d2e8ff;
+  --color-accent-green: #d2f8d2;
+  --color-accent-pink: #ffd2e5;
+  --color-accent-yellow: #ffeab7;
+  
+  /* Active / Navigation buttons color */
+  --color-primary-navy: #152c5b;   /* Main button navy background */
+  --color-primary-navy-hover: #0e2043;
+  --color-action-blue: #4cb3f8;    /* "Listen in your language" button blue */
+  --color-action-blue-hover: #329fe6;
+  
+  /* Typography */
+  --font-family: 'Outfit', 'Inter', system-ui, -apple-system, sans-serif;
+  
+  /* Spacing & Radii */
+  --radius-card: 24px;
+  --radius-button: 16px;
+  --radius-round: 50px;
+  
+  /* Shadows */
+  --shadow-soft: 0 10px 30px rgba(74, 30, 95, 0.04);
+  --shadow-medium: 0 15px 35px rgba(74, 30, 95, 0.08);
+  --shadow-button: 0 4px 15px rgba(21, 44, 91, 0.12);
+  
+  /* Transitions */
+  --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-family);
+  background-color: var(--color-bg-lavender);
+  color: var(--color-text-navy);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+
+button {
+  font-family: var(--font-family);
+  border: none;
+  background: none;
+  cursor: pointer;
+  outline: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Common Layout Utilities */
+.app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.main-content {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.outer-wrapper {
+  background-color: var(--color-bg-lavender);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Card Container Styles */
+.rounded-card {
+  background-color: var(--color-card-bg);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-medium);
+  padding: 48px;
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  border: 1px solid var(--color-border-soft);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+@media (max-width: 600px) {
+  .main-content {
+    padding: 20px 10px;
+  }
+  .rounded-card {
+    padding: 24px 16px;
+    border-radius: 20px;
+  }
+}
+
+@media (max-width: 360px) {
+  .main-content {
+    padding: 12px 6px;
+  }
+  .rounded-card {
+    padding: 18px 10px;
+    border-radius: 16px;
+  }
+}
+
+@media (max-width: 320px) {
+  .main-content {
+    padding: 8px 4px;
+  }
+  .rounded-card {
+    padding: 14px 6px;
+    border-radius: 14px;
+  }
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+  animation: fadeIn 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
